@@ -6,6 +6,16 @@
   <title>Casa Silva – Affitto Casa Vacanze in Trentino</title>
   <meta name="google-site-verification" content="PZ1a0Gq1HuUNxLGS2bRSPFcrv9m-5nPNZun6lFLDCZU" />
   <!--<meta name="description" content="Casa Silva: Casa vacanze in affitto in Trentino-Alto Adige, fino ad un massimo di 5 persone. Disponibile in estate, con Wi-Fi, cucina attrezzata e vista sui boschi. Scopri come prenotare."> -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:site_name" content="Casa Silva">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Casa Silva",
+  "url": "https://casasilvapieve.github.io/CasaSilva/"
+}
+</script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -98,7 +108,7 @@ nav {
 
      /* Hamburger button (mobile only) */
     .nav-burger {
-      display: none;
+      display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 5px;
@@ -131,12 +141,12 @@ nav {
       border-top: 1px solid rgba(255,255,255,0.15);
     }
     .nav-dropdown a:hover { background: rgba(255,255,255,0.08); }
+
+    .nav-links { display: none; }
  
     @media (max-width: 768px) {
       nav { grid-template-columns: auto 1fr auto; }
       .nav-center-logo svg { width: 70px; }
-      .nav-links { display: none; }
-      .nav-burger { display: flex; }
     }
  
     /* ── GALLERIA ── */
@@ -473,12 +483,6 @@ nav {
         <rect x="323" y="207" width="34" height="27" rx="3" fill="#cc7a29"/>
       </svg>
     </div>
-    <div class="nav-links">
-      <a href="#casa">La casa</a>
-      <a href="#mappa">Mappa</a>
-      <a href="#dintorni">Dintorni</a>
-      <a href="#contatti">Contatti</a>
-    </div>
         <button class="nav-burger" onclick="toggleMenu()" aria-label="Apri menu">
       <span></span><span></span><span></span>
     </button>
@@ -486,10 +490,9 @@ nav {
 
    <!-- Tendina menu mobile -->
   <div class="nav-dropdown" id="navDropdown">
-    <a href="#casa" onclick="closeMenu()">La casa</a>
-    <a href="#dintorni" onclick="closeMenu()">Dintorni</a>
-    <a href="#mappa" onclick="closeMenu()">Mappa</a>
-    <a href="#contatti" onclick="closeMenu()">Contatti</a>
+    <a href="index.html" class="active" onclick="closeMenu()">La Casa</a>
+    <a href="l'albero.html" onclick="closeMenu()">Pagina 1</a>
+    <a href="contatti.html" onclick="closeMenu()">Pagina 2</a>
   </div>
  
   <script>
