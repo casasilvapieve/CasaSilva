@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contatti – Casa Silva, Pieve Tesino</title>
+  <meta name="description" content="Contatta Casa Silva a Pieve Tesino per informazioni e prenotazioni. Email, telefono e indirizzo." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:site_name" content="Casa Silva">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --verde-scuro:   #2e3d22;
+      --verde-medio:   #4a6635;
+      --verde-chiaro:  #7a9a58;
+      --beige:         #f5f1e8;
+      --beige-scuro:   #e8e0cc;
+      --testo:         #2a2a1e;
+      --testo-light:   #6a6a50;
+      --grigio-pietra: #9aa8a0;
+      --bianco:        #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: Georgia, 'Times New Roman', serif; background: var(--beige); color: var(--testo); }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; padding: 10px 48px; min-height: 90px;
+      background: #cc7a29; border-bottom: 1px solid var(--beige-scuro);
+    }
+    .nav-logo { font-size: 22px; font-weight: 700; letter-spacing: 4px; color: #e8f8c0; text-decoration: none; white-space: nowrap; }
+    .nav-center-logo { display: flex; justify-content: center; }
+    .nav-center-logo svg { width: 170px; height: auto; display: block; }
+    .nav-burger {
+      display: flex; flex-direction: column; justify-content: center; gap: 5px;
+      width: 32px; height: 32px; background: none; border: none; cursor: pointer; justify-self: end;
+    }
+    .nav-burger span { display: block; width: 100%; height: 2px; background: #ffffff; border-radius: 2px; }
+    .nav-dropdown {
+      position: fixed; top: 90px; left: 0; right: 0; z-index: 99;
+      display: none; flex-direction: column;
+      background: #cc7a29; border-bottom: 1px solid var(--beige-scuro);
+    }
+    .nav-dropdown.open { display: flex; }
+    .nav-dropdown a {
+      font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 2px;
+      color: #ffffff; text-decoration: none; text-transform: uppercase;
+      padding: 14px 24px; border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .nav-dropdown a:hover { background: rgba(255,255,255,0.08); }
+    .nav-dropdown a.active { background: rgba(255,255,255,0.12); color: #e8f8c0; }
+    @media (max-width: 768px) {
+      nav { grid-template-columns: auto 1fr auto; padding: 14px 20px; }
+      .nav-center-logo svg { width: 70px; }
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(135deg, #3a5a28 0%, #2e3d22 100%);
+      padding: 72px 48px 56px; text-align: center;
+    }
+    .page-header .eyebrow {
+      font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 5px;
+      color: #a8d088; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .page-header h1 { font-size: clamp(28px, 5vw, 48px); color: #ffffff; letter-spacing: 2px; }
+    @media (max-width: 768px) { .page-header { padding: 48px 20px 40px; } }
+
+    /* CONTATTI */
+    .section { padding: 80px 48px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .eyebrow {
+      font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 4px;
+      color: var(--verde-chiaro); text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title { font-size: 32px; color: var(--verde-scuro); margin-bottom: 24px; line-height: 1.2; }
+
+    .contact { background: var(--bianco); text-align: center; }
+    .contact > .section-inner > p {
+      font-size: 16px; color: var(--testo-light);
+      max-width: 460px; margin: 0 auto 36px; line-height: 1.7;
+    }
+    .btn-dark {
+      display: inline-block; padding: 15px 44px;
+      background: var(--verde-scuro); color: var(--bianco);
+      font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 3px;
+      text-decoration: none; text-transform: uppercase; border-radius: 2px;
+      transition: background .2s;
+    }
+    .btn-dark:hover { background: var(--verde-medio); }
+    .contact-meta {
+      margin-top: 28px;
+      font-family: Arial, sans-serif; font-size: 13px;
+      color: var(--grigio-pietra); letter-spacing: 1px;
+    }
+    .contact-meta a { color: var(--verde-chiaro); text-decoration: none; }
+    .contact-meta a:hover { text-decoration: underline; }
+
+    .contact-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px; margin-top: 56px; text-align: left;
+    }
+    .contact-card {
+      background: var(--beige); border: 1px solid var(--beige-scuro);
+      border-radius: 4px; padding: 28px 24px;
+    }
+    .contact-card-icon { font-size: 28px; margin-bottom: 12px; }
+    .contact-card h4 {
+      font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--verde-scuro); margin-bottom: 10px;
+    }
+    .contact-card p, .contact-card a {
+      font-size: 15px; color: var(--testo-light); line-height: 1.6;
+      text-decoration: none; display: block;
+    }
+    .contact-card a:hover { color: var(--verde-scuro); }
+
+    /* BOOKING STRIP */
+    .booking-strip {
+      background: var(--beige); border-top: 1px solid var(--beige-scuro);
+      padding: 56px 48px; text-align: center;
+    }
+    .booking-strip p {
+      font-family: Arial, sans-serif; font-size: 14px; color: var(--testo-light);
+      margin-bottom: 20px; letter-spacing: 1px;
+    }
+    .btn-booking {
+      display: inline-block; padding: 14px 40px;
+      background: #003580; color: #ffffff;
+      font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 3px;
+      text-decoration: none; text-transform: uppercase; border-radius: 2px;
+      transition: background .2s;
+    }
+    .btn-booking:hover { background: #002a66; }
+
+    @media (max-width: 768px) {
+      .contact-cards { grid-template-columns: 1fr; }
+      .section { padding: 56px 20px; }
+      .booking-strip { padding: 48px 20px; }
+    }
+
+    /* FOOTER INFORMATIVO */
+    .info-footer {
+      background: var(--verde-scuro); color: #ffffff; padding: 56px 48px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; align-items: center;
+    }
+    .info-footer-col { display: flex; flex-direction: column; gap: 10px; }
+    .info-footer-col.center { align-items: center; text-align: center; }
+    .info-footer-col.right { align-items: flex-end; text-align: right; }
+    .info-footer h4 { font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .info-footer p, .info-footer a {
+      font-family: Arial, sans-serif; font-size: 13px; color: #ffffff; text-decoration: none; line-height: 1.6;
+    }
+    .info-footer a:hover { text-decoration: underline; }
+    .info-footer-logo svg { width: 260px; height: auto; }
+    @media (max-width: 768px) {
+      .info-footer { grid-template-columns: 1fr; text-align: center; padding: 48px 20px; }
+      .info-footer-col, .info-footer-col.right { align-items: center; text-align: center; }
+    }
+    footer {
+      background: #1a2410; color: #5a6a48;
+      text-align: center; padding: 28px 48px;
+      font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 1px;
+    }
+    footer span { color: #7a8a60; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">CASA SILVA</a>
+    <div class="nav-center-logo">
+      <svg viewBox="20 90 620 180" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="80,260 200,110 320,260" fill="#ffffff" opacity="0.5"/>
+        <polygon points="200,260 340,90 480,260" fill="#ffffff" opacity="0.7"/>
+        <polygon points="360,260 480,130 600,260" fill="#ffffff" opacity="0.5"/>
+        <rect x="40" y="252" width="600" height="14" rx="2" fill="#ffffff" opacity="0.6"/>
+        <rect x="108" y="200" width="6" height="45" fill="#ffffff"/>
+        <polygon points="111,145 88,210 134,210" fill="#ffffff"/>
+        <polygon points="111,165 91,218 131,218" fill="#ffffff"/>
+        <rect x="538" y="195" width="7" height="50" fill="#ffffff"/>
+        <polygon points="541,138 516,205 566,205" fill="#ffffff"/>
+        <polygon points="541,160 519,213 563,213" fill="#ffffff"/>
+        <rect x="255" y="165" width="170" height="90" rx="3" fill="#ffffff"/>
+        <polygon points="235,168 340,108 445,168" fill="#ffffff"/>
+        <rect x="375" y="112" width="14" height="32" rx="2" fill="#ffffff"/>
+        <rect x="372" y="108" width="20" height="7" rx="2" fill="#ffffff"/>
+        <rect x="255" y="195" width="170" height="6" rx="1" fill="#cc7a29"/>
+        <rect x="255" y="228" width="170" height="6" rx="1" fill="#cc7a29"/>
+        <rect x="275" y="172" width="28" height="20" rx="2" fill="#cc7a29"/>
+        <rect x="315" y="172" width="28" height="20" rx="2" fill="#cc7a29"/>
+        <rect x="355" y="172" width="28" height="20" rx="2" fill="#cc7a29"/>
+        <rect x="395" y="172" width="28" height="20" rx="2" fill="#cc7a29"/>
+        <rect x="265" y="207" width="24" height="18" rx="2" fill="#cc7a29"/>
+        <rect x="390" y="207" width="24" height="18" rx="2" fill="#cc7a29"/>
+        <rect x="323" y="207" width="34" height="27" rx="3" fill="#cc7a29"/>
+      </svg>
+    </div>
+    <button class="nav-burger" onclick="toggleMenu()" aria-label="Apri menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-dropdown" id="navDropdown">
+    <a href="index.html" onclick="closeMenu()">La Casa</a>
+    <a href="albero.html" onclick="closeMenu()">Albero</a>
+    <a href="contatti.html" class="active" onclick="closeMenu()">Contatti</a>
+  </div>
+
+  <script>
+    function toggleMenu() { document.getElementById('navDropdown').classList.toggle('open'); }
+    function closeMenu()  { document.getElementById('navDropdown').classList.remove('open'); }
+  </script>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="eyebrow">Casa Silva · Pieve Tesino</div>
+    <h1>Contatti</h1>
+  </div>
+
+  <!-- CONTATTI -->
+  <section class="section contact">
+    <div class="section-inner">
+      <div class="eyebrow">Prenota</div>
+      <h2 class="section-title">Pianifica il tuo soggiorno</h2>
+      <p>Per disponibilità e informazioni, scrivici direttamente. Risponderemo entro 24 ore.</p>
+
+      <a href="mailto:casasilva.pieve@gmail.com" class="btn-dark">✉ Scrivici una mail</a>
+
+      <div class="contact-meta">
+        <p style="margin-top:16px;">📞 oppure chiamaci al
+          <a href="tel:+393404073179">+39 340 407 3179</a>
+        </p>
+      </div>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-card-icon">📧</div>
+          <h4>Email</h4>
+          <a href="mailto:casasilva.pieve@gmail.com">casasilva.pieve@gmail.com</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <h4>Telefono</h4>
+          <a href="tel:+393404073179">+39 340 407 3179</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <h4>Indirizzo</h4>
+          <p>Pieve Tesino (TN)<br>Trentino-Alto Adige</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <div class="booking-strip">
+    <p>Puoi anche prenotare direttamente online</p>
+    <a href="https://www.booking.com" target="_blank" rel="noopener" class="btn-booking">Prenota su Booking</a>
+  </div>
+
+  <!-- FOOTER INFORMATIVO -->
+  <div class="info-footer">
+    <div class="info-footer-col">
+      <h4>Casa Silva</h4>
+      <p>Pieve Tesino (TN)<br>Trentino-Alto Adige, Italy</p>
+      <a href="tel:+393404073179">TEL: +39 340 407 3179</a>
+      <a href="mailto:casasilva.pieve@gmail.com">MAIL: casasilva.pieve@gmail.com</a>
+    </div>
+    <div class="info-footer-col center">
+      <div class="info-footer-logo">
+        <svg viewBox="20 90 620 180" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="80,260 200,110 320,260" fill="#ffffff" opacity="0.5"/>
+          <polygon points="200,260 340,90 480,260" fill="#ffffff" opacity="0.7"/>
+          <polygon points="360,260 480,130 600,260" fill="#ffffff" opacity="0.5"/>
+          <rect x="40" y="252" width="600" height="14" rx="2" fill="#ffffff" opacity="0.6"/>
+          <rect x="108" y="200" width="6" height="45" fill="#ffffff"/>
+          <polygon points="111,145 88,210 134,210" fill="#ffffff"/>
+          <polygon points="111,165 91,218 131,218" fill="#ffffff"/>
+          <rect x="538" y="195" width="7" height="50" fill="#ffffff"/>
+          <polygon points="541,138 516,205 566,205" fill="#ffffff"/>
+          <polygon points="541,160 519,213 563,213" fill="#ffffff"/>
+          <rect x="255" y="165" width="170" height="90" rx="3" fill="#ffffff"/>
+          <polygon points="235,168 340,108 445,168" fill="#ffffff"/>
+          <rect x="375" y="112" width="14" height="32" rx="2" fill="#ffffff"/>
+          <rect x="372" y="108" width="20" height="7" rx="2" fill="#ffffff"/>
+          <rect x="255" y="195" width="170" height="6" rx="1" fill="#2e3d22"/>
+          <rect x="255" y="228" width="170" height="6" rx="1" fill="#2e3d22"/>
+          <rect x="275" y="172" width="28" height="20" rx="2" fill="#2e3d22"/>
+          <rect x="315" y="172" width="28" height="20" rx="2" fill="#2e3d22"/>
+          <rect x="355" y="172" width="28" height="20" rx="2" fill="#2e3d22"/>
+          <rect x="395" y="172" width="28" height="20" rx="2" fill="#2e3d22"/>
+          <rect x="265" y="207" width="24" height="18" rx="2" fill="#2e3d22"/>
+          <rect x="390" y="207" width="24" height="18" rx="2" fill="#2e3d22"/>
+          <rect x="323" y="207" width="34" height="27" rx="3" fill="#2e3d22"/>
+        </svg>
+      </div>
+    </div>
+    <div class="info-footer-col right">
+      <p>Designed &amp; Developed with Claude</p>
+      <p style="margin-top:10px;">
+        <a href="privacy.html">Privacy Policy</a>
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <span>CASA SILVA</span> &nbsp;·&nbsp; Trentino-Alto Adige &nbsp;·&nbsp; © 2026
+  </footer>
+
+</body>
+</html>
