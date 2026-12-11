@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Sfondo arancione -->
+  <rect width="100" height="100" rx="18" fill="#cc7a29"/>
+  <!-- Montagna sinistra -->
+  <polygon points="10,80 28,48 46,80" fill="white" opacity="0.5"/>
+  <!-- Montagna destra -->
+  <polygon points="54,80 72,48 90,80" fill="white" opacity="0.5"/>
+  <!-- Casa: corpo -->
+  <rect x="34" y="58" width="32" height="22" rx="1" fill="white"/>
+  <!-- Casa: tetto -->
+  <polygon points="28,60 50,38 72,60" fill="white"/>
+  <!-- Casa: finestrine arancioni -->
+  <rect x="39" y="63" width="8" height="6" rx="1" fill="#cc7a29"/>
+  <rect x="53" y="63" width="8" height="6" rx="1" fill="#cc7a29"/>
+  <!-- Casa: porta arancione -->
+  <rect x="44" y="69" width="12" height="11" rx="1" fill="#cc7a29"/>
+</svg>
