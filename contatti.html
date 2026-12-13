@@ -294,43 +294,33 @@
     function toggleMenu() { document.getElementById('navDropdown').classList.toggle('open'); }
     function closeMenu()  { document.getElementById('navDropdown').classList.remove('open'); }
 
-        // Invio del modulo contatti (Web3Forms)
-    document.addEventListener('DOMContentLoaded', function () {
+  document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('contactForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
+    e.preventDefault();
       const form = e.target;
       const status = document.getElementById('formStatus');
       const btn = form.querySelector('button[type="submit"]');
       status.className = 'form-status';
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
+      if (!form.checkValidity()) { form.reportValidity(); return; }
       btn.disabled = true;
       status.textContent = 'Invio in corso…';
       try {
-        const res = await fetch('https://api.web3forms.com/submit', {
+        const res = await fetch('https://script.google.com/macros/s/AKfycbxCfS61s5TYHoW5RxyzDTk8SdNSRT9g9KCx11wf8Fosu3qtjgonq0kG6thmFh1SBM0Wng/exec', {
           method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(form)
+          body: new URLSearchParams(new FormData(form))
         });
         const data = await res.json();
         if (data.success) {
           status.textContent = 'Messaggio inviato! Ti risponderemo il prima possibile.';
           status.classList.add('ok');
           form.reset();
-        } else {
-          throw new Error(data.message || 'Errore');
-        }
+        } else { throw new Error('Errore'); }
       } catch (err) {
         status.textContent = 'Invio non riuscito. Riprova oppure scrivici a casasilva.pieve@gmail.com';
         status.classList.add('err');
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     });
-    });
+  });
   </script>
 
   <!-- HEADER -->
@@ -377,9 +367,6 @@
       <p class="form-intro">Compila il modulo e ti risponderemo il prima possibile.</p>
 
       <form id="contactForm" class="contact-form" novalidate>
-        <input type="hidden" name="access_key" value="INSERISCI_QUI_LA_TUA_ACCESS_KEY">
-        <input type="hidden" name="subject" value="Nuovo messaggio dal sito Casa Silva">
-        <input type="hidden" name="from_name" value="Sito Casa Silva">
         <!-- anti-spam (non toccare) -->
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
 
