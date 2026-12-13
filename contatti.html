@@ -153,41 +153,42 @@
     }
     .btn-booking:hover { background: #002a66; }
 
+    /* FORM */
     .maps-hint { display: inline-block; margin-top: 6px; font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 1px; color: var(--verde-chiaro); }
-
-.form-section { background: var(--beige); border-top: 1px solid var(--beige-scuro); }
-.form-section .section-inner { max-width: 720px; text-align: center; }
-.form-intro { font-size: 16px; color: var(--testo-light); margin-bottom: 36px; line-height: 1.7; }
-.contact-form {
-  background: var(--bianco); border: 1px solid var(--beige-scuro); border-radius: 4px;
-  padding: 40px; text-align: left; display: flex; flex-direction: column; gap: 20px;
-}
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.contact-form label {
-  display: flex; flex-direction: column; gap: 8px;
-  font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--verde-scuro);
-}
-.contact-form input[type="text"], .contact-form input[type="email"],
-.contact-form input[type="tel"], .contact-form textarea {
-  font-family: Georgia, serif; font-size: 16px; letter-spacing: 0; text-transform: none;
-  color: var(--testo); background: var(--beige); border: 1px solid var(--beige-scuro);
-  border-radius: 2px; padding: 12px 14px; width: 100%;
-}
-.contact-form textarea { resize: vertical; }
-.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--verde-chiaro); background: #fff; }
-.contact-form label.consent {
-  flex-direction: row; align-items: flex-start; gap: 12px;
-  font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--testo-light); line-height: 1.5;
-}
-.consent input { margin-top: 3px; flex-shrink: 0; }
-.consent a { color: var(--verde-medio); }
-.hp { position: absolute; left: -9999px; opacity: 0; }
-.btn-submit { border: none; cursor: pointer; align-self: flex-start; }
-.btn-submit:disabled { opacity: .6; cursor: wait; }
-.form-status { font-family: Arial, sans-serif; font-size: 14px; min-height: 20px; }
-.form-status.ok { color: #2e7d32; }
-.form-status.err { color: #b3261e; }
+    
+    .form-section { background: var(--beige); border-top: 1px solid var(--beige-scuro); }
+    .form-section .section-inner { max-width: 720px; text-align: center; }
+    .form-intro { font-size: 16px; color: var(--testo-light); margin-bottom: 36px; line-height: 1.7; }
+    .contact-form {
+      background: var(--bianco); border: 1px solid var(--beige-scuro); border-radius: 4px;
+      padding: 40px; text-align: left; display: flex; flex-direction: column; gap: 20px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .contact-form label {
+      display: flex; flex-direction: column; gap: 8px;
+      font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--verde-scuro);
+    }
+    .contact-form input[type="text"], .contact-form input[type="email"],
+    .contact-form input[type="tel"], .contact-form textarea {
+      font-family: Georgia, serif; font-size: 16px; letter-spacing: 0; text-transform: none;
+      color: var(--testo); background: var(--beige); border: 1px solid var(--beige-scuro);
+      border-radius: 2px; padding: 12px 14px; width: 100%;
+    }
+    .contact-form textarea { resize: vertical; }
+    .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--verde-chiaro); background: #fff; }
+    .contact-form label.consent {
+      flex-direction: row; align-items: flex-start; gap: 12px;
+      font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--testo-light); line-height: 1.5;
+    }
+    .consent input { margin-top: 3px; flex-shrink: 0; }
+    .consent a { color: var(--verde-medio); }
+    .hp { position: absolute; left: -9999px; opacity: 0; }
+    .btn-submit { border: none; cursor: pointer; align-self: flex-start; }
+    .btn-submit:disabled { opacity: .6; cursor: wait; }
+    .form-status { font-family: Arial, sans-serif; font-size: 14px; min-height: 20px; }
+    .form-status.ok { color: #2e7d32; }
+    .form-status.err { color: #b3261e; }
 
     @media (max-width: 768px) {
       .form-row { grid-template-columns: 1fr; }
@@ -290,6 +291,9 @@
     <a href="contatti.html" class="active" onclick="closeMenu()">Contatti</a>
   </div>
 
+
+   <!-- FORM -->
+  
   <script>
     function toggleMenu() { document.getElementById('navDropdown').classList.toggle('open'); }
     function closeMenu()  { document.getElementById('navDropdown').classList.remove('open'); }
@@ -334,9 +338,7 @@
     <div class="section-inner">
       <div class="eyebrow">Prenota</div>
       <h2 class="section-title">Pianifica il tuo soggiorno</h2>
-      <p>Per disponibilità e informazioni, scrivici direttamente. Risponderemo il prima possibile</p>
-
-      <a href="mailto:casasilva.pieve@gmail.com" class="btn-dark">✉ Scrivici una mail</a>
+      <p>Per disponibilità e informazioni, non esitare a contattarci</p>
 
       <div class="contact-cards">
         <div class="contact-card">
