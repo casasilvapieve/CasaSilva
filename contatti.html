@@ -298,14 +298,59 @@
     function toggleMenu() { document.getElementById('navDropdown').classList.toggle('open'); }
     function closeMenu()  { document.getElementById('navDropdown').classList.remove('open'); }
 
+    // Modulo contatti: controlli e invio (Google Apps Script)
   document.addEventListener('DOMContentLoaded', function () {
-    document.getElementById('contactForm').addEventListener('submit', async function (e) {
-    e.preventDefault();
-      const form = e.target;
-      const status = document.getElementById('formStatus');
-      const btn = form.querySelector('button[type="submit"]');
+    const form   = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    const btn    = form.querySelector('button[type="submit"]');
+    const nome = form.elements['nome'], cognome = form.elements['cognome'];
+    const email = form.elements['email'], telefono = form.elements['telefono'];
+  
+    // Nome e cognome: solo lettere (anche accentate), spazi, apostrofo e trattino
+    [nome, cognome].forEach(function (campo) {
+      campo.addEventListener('input', function () {
+        campo.value = campo.value.replace(/[^\p{L}'’\- ]/gu, '');
+        campo.setCustomValidity('');
+      });
+    });
+  
+    // Telefono: solo cifre, spazi e un + iniziale
+    telefono.addEventListener('input', function () {
+      let v = telefono.value.replace(/[^\d+ ]/g, '');
+      v = v.charAt(0) === '+' ? '+' + v.slice(1).replace(/\+/g, '') : v.replace(/\+/g, '');
+      telefono.value = v;
+      telefono.setCustomValidity('');
+    });
+    email.addEventListener('input', function () { email.setCustomValidity(''); });
+  
+    function controlla() {
+      [nome, cognome, email, telefono].forEach(function (c) { c.setCustomValidity(''); });
+      [nome, cognome].forEach(function (campo) {
+        const v = campo.value.trim();
+        if (v.length < 2 || !/^[\p{L}][\p{L}'’\- ]*$/u.test(v)) {
+          campo.setCustomValidity('Inserisci solo lettere (almeno 2).');
+        }
+      });
+      if (!/^[^\s@]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$/.test(email.value.trim())) {
+        email.setCustomValidity('Inserisci un indirizzo email valido, ad esempio nome@dominio.it');
+      }
+      const tel = telefono.value.trim();
+      if (tel) {
+        const cifre = tel.replace(/\D/g, '').length;
+        if (cifre < 7 || cifre > 15) {
+          telefono.setCustomValidity('Inserisci un numero di telefono valido (solo cifre).');
+        }
+      }
+    }
+  
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
       status.className = 'form-status';
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      controlla();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
       btn.disabled = true;
       status.textContent = 'Invio in corso…';
       try {
