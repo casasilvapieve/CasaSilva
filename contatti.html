@@ -153,7 +153,45 @@
     }
     .btn-booking:hover { background: #002a66; }
 
+    .maps-hint { display: inline-block; margin-top: 6px; font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 1px; color: var(--verde-chiaro); }
+
+.form-section { background: var(--beige); border-top: 1px solid var(--beige-scuro); }
+.form-section .section-inner { max-width: 720px; text-align: center; }
+.form-intro { font-size: 16px; color: var(--testo-light); margin-bottom: 36px; line-height: 1.7; }
+.contact-form {
+  background: var(--bianco); border: 1px solid var(--beige-scuro); border-radius: 4px;
+  padding: 40px; text-align: left; display: flex; flex-direction: column; gap: 20px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.contact-form label {
+  display: flex; flex-direction: column; gap: 8px;
+  font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--verde-scuro);
+}
+.contact-form input[type="text"], .contact-form input[type="email"],
+.contact-form input[type="tel"], .contact-form textarea {
+  font-family: Georgia, serif; font-size: 16px; letter-spacing: 0; text-transform: none;
+  color: var(--testo); background: var(--beige); border: 1px solid var(--beige-scuro);
+  border-radius: 2px; padding: 12px 14px; width: 100%;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--verde-chiaro); background: #fff; }
+.contact-form label.consent {
+  flex-direction: row; align-items: flex-start; gap: 12px;
+  font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--testo-light); line-height: 1.5;
+}
+.consent input { margin-top: 3px; flex-shrink: 0; }
+.consent a { color: var(--verde-medio); }
+.hp { position: absolute; left: -9999px; opacity: 0; }
+.btn-submit { border: none; cursor: pointer; align-self: flex-start; }
+.btn-submit:disabled { opacity: .6; cursor: wait; }
+.form-status { font-family: Arial, sans-serif; font-size: 14px; min-height: 20px; }
+.form-status.ok { color: #2e7d32; }
+.form-status.err { color: #b3261e; }
+
     @media (max-width: 768px) {
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form { padding: 24px 20px; }
       .contact-cards { grid-template-columns: 1fr; }
       .section { padding: 56px 20px; }
       .booking-strip { padding: 48px 20px; }
@@ -255,6 +293,44 @@
   <script>
     function toggleMenu() { document.getElementById('navDropdown').classList.toggle('open'); }
     function closeMenu()  { document.getElementById('navDropdown').classList.remove('open'); }
+
+        // Invio del modulo contatti (Web3Forms)
+    document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('contactForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const status = document.getElementById('formStatus');
+      const btn = form.querySelector('button[type="submit"]');
+      status.className = 'form-status';
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      btn.disabled = true;
+      status.textContent = 'Invio in corso…';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+        const data = await res.json();
+        if (data.success) {
+          status.textContent = 'Messaggio inviato! Ti risponderemo il prima possibile.';
+          status.classList.add('ok');
+          form.reset();
+        } else {
+          throw new Error(data.message || 'Errore');
+        }
+      } catch (err) {
+        status.textContent = 'Invio non riuscito. Riprova oppure scrivici a casasilva.pieve@gmail.com';
+        status.classList.add('err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    });
   </script>
 
   <!-- HEADER -->
@@ -290,6 +366,51 @@
           <a href="https://www.google.com/maps/place/Casa+Silva/@46.0667496,11.6134463,17z/data=!4m15!1m8!3m7!1s0x477893d27663e069:0xc2d3e870f790f634!2sCasa+Silva!8m2!3d46.0667496!4d11.6160212!10e1!16s%2Fg%2F11p2tjj53d!3m5!1s0x477893d27663e069:0xc2d3e870f790f634!8m2!3d46.0667496!4d11.6160212!16s%2Fg%2F11p2tjj53d?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Località Daziaro, 8 <br> Pieve Tesino TN<br>Trentino-Alto Adige, Italia<br><span class="maps-hint">Apri su Google Maps →</span></a>
         </div>
       </div>
+    </div>
+  </section>
+
+   <!-- FORM -->
+  <section class="section form-section">
+    <div class="section-inner">
+      <div class="eyebrow">Scrivici</div>
+      <h2 class="section-title">Invia un messaggio</h2>
+      <p class="form-intro">Compila il modulo e ti risponderemo il prima possibile.</p>
+
+      <form id="contactForm" class="contact-form" novalidate>
+        <input type="hidden" name="access_key" value="INSERISCI_QUI_LA_TUA_ACCESS_KEY">
+        <input type="hidden" name="subject" value="Nuovo messaggio dal sito Casa Silva">
+        <input type="hidden" name="from_name" value="Sito Casa Silva">
+        <!-- anti-spam (non toccare) -->
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+        <div class="form-row">
+          <label>Nome *
+            <input type="text" name="nome" required autocomplete="given-name">
+          </label>
+          <label>Cognome *
+            <input type="text" name="cognome" required autocomplete="family-name">
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Email *
+            <input type="email" name="email" required autocomplete="email">
+          </label>
+          <label>Numero di telefono
+            <input type="tel" name="telefono" autocomplete="tel">
+          </label>
+        </div>
+        <label>Messaggio *
+          <textarea name="messaggio" rows="6" required></textarea>
+        </label>
+
+        <label class="consent">
+          <input type="checkbox" name="privacy" required>
+          <span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato. *</span>
+        </label>
+
+        <button type="submit" class="btn-dark btn-submit">Invia messaggio</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
