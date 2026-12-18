@@ -117,7 +117,27 @@
     content: ""; width: 8px; height: 8px; border-radius: 50%;
     background: var(--verde-chiaro); flex-shrink: 0; margin-top: 8px;
   }
-  
+
+    /* LINK UTILI */
+    .useful { background: var(--verde-scuro); }
+    .useful .eyebrow { color: var(--verde-chiaro); }
+    .useful .section-title { color: var(--bianco); }
+    .useful .section-intro { color: #8aaa80; }
+    .links-group { margin-top: 36px; }
+    .links-group h3 {
+      font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 3px;
+      text-transform: uppercase; color: #a8d088; margin-bottom: 16px;
+      padding-bottom: 12px; border-bottom: 1px solid #3a5a28;
+    }
+    .links-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+    .link-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: Arial, sans-serif; font-size: 13px;
+      padding: 10px 18px; border: 1px solid #3a5a28; border-radius: 20px;
+      color: #e8f0e0; text-decoration: none; transition: background .2s;
+    }
+    .link-pill:hover { background: #3a5a28; }
+    
   .services-cta { background: var(--bianco); border-top: 1px solid var(--beige-scuro); text-align: center; padding: 64px 48px; }
   .services-cta p { font-size: 16px; color: var(--testo-light); max-width: 480px; margin: 0 auto 28px; line-height: 1.7; }
   .btn-dark {
@@ -331,15 +351,25 @@
           <div class="service-icon">⛳</div>
           <h3>Attività nei dintorni</h3>
           <ul class="service-list">
-            <li>Percorsi in montagna di diversa difficoltà</li>
+            <li>Percorsi in montagna di diversa difficoltà, livelli sia per principianti, sia per escursionisti esperti, come l'Alta Via del Granito</li>
             <li>Escursioni in bicicletta</li>
             <li>Campo da golf a 9 buche</li>
             <li>Impianti da sci</li>
             <li>Campo da tennis</li>
-            <li>Campo da basket</li>
+            <li>Campo da basket e pallavolo</li>
             <li>Campo da calcio</li>
+          </ul>
+        </div>
 
-            //da aggiungere musei, alta via del granito, link per attività nei dintorni come nella home
+        <div class="service-card">
+          <div class="service-icon">⛳</div>
+          <h3>Musei e Storia del Tesino</h3>
+          <ul class="service-list">
+            <li>Percorsi nelle trincee e nei nascondigli della Prima Guerra Mondiale</li>
+            <li>Museo Casa De Gasperi </li>
+            <li>Museo tesino delle Stampe e dell'Ambulantato "Per Via"</li>
+            <li>Giardino d'Europa De Gasperi</li>
+            <li>Museo del Moleta (Cinte Tesino)</li>
           </ul>
         </div>
 
@@ -347,7 +377,9 @@
           <div class="service-icon">🚘</div>
           <h3>Come arrivare a Casa Silva</h3>
           <ul class="service-list">
-            <li>Italiano, Inglese, Spagnolo</li>
+            <li>Il tragitto in auto dalla Valsugana richiede solamente 20 minuti</li>
+            <li>Le stazioni dei treni di Strigno e Grigno, che si trovano sul raccordo tra Bassano del Grappa e Trento, sono collegate con il bus e la fermata si trova davanti casa</li>
+            <li>Gli aeroporti più vicini e maggiormente trafficati sono l'aeroporto di Treviso e l'aeroporto di Verona</li>
           </ul>
         </div>
 
@@ -364,6 +396,26 @@
   </section>
 
 </div>
+
+  <!-- LINK UTILI -->
+<section class="section useful">
+  <div class="section-inner">
+    <div class="eyebrow">Dintorni</div>
+    <h2 class="section-title">Link utili</h2>
+    <p class="section-intro">Siti e luoghi che ti consigliamo per organizzare il soggiorno.</p>
+
+    <div class="links-group">
+      <h3>Eventi e attività</h3>
+      <div class="links-grid">
+        <a class="link-pill" href="https://www.visittrentino.info" target="_blank" rel="noopener">🔗 Visit Trentino</a>
+        <a class="link-pill" href="https://www.visitvalsugana.it" target="_blank" rel="noopener">🔗 Visita Valsugana</a>
+        <a class="link-pill" href="https://www.visitesino.it" target="_blank" rel="noopener">🔗 Visita Tesino</a>
+        <a class="link-pill" href="https://www.golfclubtesino.it" target="_blank" rel="noopener">🔗 Golf Club Tesino</a>
+      </div>
+    </div>
+
+  </div>
+</section>
 
   <!-- FOOTER INFORMATIVO -->
   <div class="info-footer">
