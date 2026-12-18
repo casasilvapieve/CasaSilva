@@ -99,6 +99,10 @@
     background: var(--bianco); border: 1px solid var(--beige-scuro);
     border-radius: 4px; padding: 32px 28px;
   }
+    /* il primo riquadro occupa tutta la larghezza; se l'ultimo resta da solo, anche lui */
+.service-card:first-child { grid-column: 1 / -1; }
+.service-card:last-child:nth-child(even) { grid-column: 1 / -1; }
+    
   .service-icon { font-size: 28px; margin-bottom: 12px; }
   .service-card h3 {
     font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 3px;
@@ -233,31 +237,45 @@
   <!-- INTESTAZIONE -->
   <div class="page-header">
     <div class="eyebrow">Casa Silva · Pieve Tesino</div>
-    <h1>Servizi</h1>
+    <h1>Informazioni e Servizi</h1>
   </div>
 
   <!-- SERVIZI -->
   <section class="section">
     <div class="section-inner">
       <div class="eyebrow">Tutto per il tuo soggiorno</div>
-      <h2 class="section-title">I servizi della casa</h2>
+      <h2 class="section-title">Dettagli e servizi della casa</h2>
       <p class="section-intro">Ecco cosa trovi a Casa Silva. Se ti dovesse servire qualcosa che non vedi in elenco, scrivici: faremo il possibile per accontentarti.</p>
 
       <div class="services-grid">
 
         <div class="service-card">
-          <div class="service-icon">🍳</div>
-          <h3>Ideali per il tuo soggiorno</h3>
+          <div class="service-icon">🏡</div>
+          <h3>Tutto quello che ti serve sapere</h3>
           <ul class="service-list">
-            <li>Parcheggio gratuito davanti a casa, Bagno privato, Cucina, Terrazza, Lavatrice, Camere non fumatori, Connessione WiFi gratuita</li>
+            <li> Check in: dalle 15 </li>
+            <li> Check out: alle 10 </li>
+            <li> Parcheggio gratuito davanti a casa </li>
+            <li> Bagno privato </li>
+            <li> Cucina completamente attrezzata </li>
+            <li> Connessione WiFi inclusa </li>
+            <li> Appartamento privato in edificio indipendente </li>
           </ul>
         </div>
 
         <div class="service-card">
           <div class="service-icon">🍳</div>
-          <h3>Cucina</h3>
+          <h3> Cucina </h3>
           <ul class="service-list">
-            <li>Tavolo da pranzo, Macchina da caffè, Prodotti per la pulizia, Piano cottura, Forno, Utensili da cucina, Bollitore elettrico, Lavastoviglie, Frigorifero, Angolo cottura</li>
+            <li>Tavolo da pranzo, Macchina da caffè, Piano cottura, Forno, Utensili da cucina, Bollitore elettrico, Lavastoviglie, Frigorifero</li>
+          </ul>
+        </div>
+
+         <div class="service-card">
+          <div class="service-icon">🛁</div>
+          <h3> Bagno </h3>
+          <ul class="service-list">
+            <li>Asciugamani, Bidet, Doccia, Bagno privato, Asciugacapelli</li>
           </ul>
         </div>
 
@@ -266,6 +284,9 @@
           <h3>Comfort</h3>
           <ul class="service-list">
             <li>Biancheria e asciugamani inclusi</li>
+            <li> Riscaldamento </li>
+            <li> Armadio a disposizione </li>
+            <li> Stendibiancheria </li>
           </ul>
         </div>
 
