@@ -118,25 +118,25 @@
     background: var(--verde-chiaro); flex-shrink: 0; margin-top: 8px;
   }
 
-    /* LINK UTILI */
-    .useful { background: var(--verde-scuro); }
-    .useful .eyebrow { color: var(--verde-chiaro); }
-    .useful .section-title { color: var(--bianco); }
-    .useful .section-intro { color: #8aaa80; }
-    .links-group { margin-top: 36px; }
-    .links-group h3 {
-      font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 3px;
-      text-transform: uppercase; color: #a8d088; margin-bottom: 16px;
-      padding-bottom: 12px; border-bottom: 1px solid #3a5a28;
-    }
-    .links-grid { display: flex; flex-wrap: wrap; gap: 14px; }
-    .link-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: Arial, sans-serif; font-size: 13px;
-      padding: 10px 18px; border: 1px solid #3a5a28; border-radius: 20px;
-      color: #e8f0e0; text-decoration: none; transition: background .2s;
-    }
-    .link-pill:hover { background: #3a5a28; }
+      /* LINK UTILI */
+      .useful { padding-top: 0; }
+      .useful .section-inner { border-top: 1px solid var(--verde-chiaro); padding-top: 64px; }
+      .links-group { margin-top: 36px; }
+      .links-group h3 {
+        font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 3px;
+        text-transform: uppercase; color: var(--verde-scuro); margin-bottom: 16px;
+        padding-bottom: 12px; border-bottom: 1px solid var(--verde-chiaro);
+      }
+      .links-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+      .link-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: Arial, sans-serif; font-size: 13px;
+        padding: 10px 18px; background: var(--bianco);
+        border: 1px solid var(--beige-scuro); border-radius: 20px;
+        color: var(--verde-scuro); text-decoration: none;
+        transition: background .2s, color .2s, border-color .2s;
+      }
+      .link-pill:hover { background: var(--verde-scuro); border-color: var(--verde-scuro); color: var(--bianco); }
     
   .services-cta { background: var(--bianco); border-top: 1px solid var(--beige-scuro); text-align: center; padding: 64px 48px; }
   .services-cta p { font-size: 16px; color: var(--testo-light); max-width: 480px; margin: 0 auto 28px; line-height: 1.7; }
@@ -334,16 +334,17 @@
             <li> Stendibiancheria </li>
             <li> Set da stiro </li>
             <li>Wi-Fi ad alta velocità, ideale anche per lo smartworking</li>
+            <li>Terrazza</li>
+            <li>Prato privato</li>
           </ul>
         </div>
 
         <div class="service-card">
-          <div class="service-icon">🌲</div>
-          <h3>Spazi esterni</h3>
+          <div class="service-icon">🍝</div>
+          <h3>Locali</h3>
           <ul class="service-list">
-            <li>Prato privato</li>
-            <li>Terrazza</li>
-            <li>Vista montagna</li>
+            <li>Albergo Cima D'Asta</li>
+            <li>Golf Club</li>
           </ul>
         </div>
 
@@ -351,13 +352,14 @@
           <div class="service-icon">⛳</div>
           <h3>Attività nei dintorni</h3>
           <ul class="service-list">
-            <li>Percorsi in montagna di diversa difficoltà, livelli sia per principianti, sia per escursionisti esperti, come l'Alta Via del Granito</li>
+            <li>Percorsi in montagna di diversa difficoltà, adatto sia a principianti, sia ad escursionisti esperti, come <a href="https://www.altaviadelgranito.com/" target="_blank" rel="noopener">l'Alta Via del Granito</li>
             <li>Escursioni in bicicletta (noleggio e-bike disponibile in paese)</li>
-            <li>Campo da golf a 9 buche</li>
-            <li>Impianti da sci</li>
+            <li> <a href="http://tesinogolf.it/" target="_blank" rel="noopener"> Campo da golf a 9 buche </li>
+            <li> <a href="https://www.skilagorai.it/" target="_blank" rel="noopener"> Impianti da sci</li>
             <li>Campo da tennis</li>
             <li>Campo da basket e pallavolo</li>
             <li>Campo da calcio</li>
+            <li>Trento e Bassano del Grappa distano solamente 50 minuti di auto da Pieve Tesino</li>
           </ul>
         </div>
 
@@ -366,10 +368,10 @@
           <h3>Musei e Storia del Tesino</h3>
           <ul class="service-list">
             <li>Percorsi nelle trincee e nei nascondigli della Prima Guerra Mondiale</li>
-            <li>Museo Casa De Gasperi </li>
-            <li>Museo tesino delle Stampe e dell'Ambulantato "Per Via"</li>
-            <li>Giardino d'Europa De Gasperi</li>
-            <li>Museo del Moleta (Cinte Tesino)</li>
+            <li><a href="http://www.degasperitn.it/" target="_blank" rel="noopener">Museo Casa De Gasperi </li>
+            <li><a href="http://www.museopervia.it/" target="_blank" rel="noopener">Museo tesino delle Stampe e dell'Ambulantato "Per Via"</li>
+            <li><a href="http://www.degasperitn.it/" target="_blank" rel="noopener">Giardino d'Europa De Gasperi</li>
+            <li><a href="https://www.facebook.com/MuseoDelMoleta" target="_blank" rel="noopener">Museo del Moleta (Cinte Tesino)</li>
           </ul>
         </div>
 
@@ -407,9 +409,9 @@
     <div class="links-group">
       <h3>Eventi e attività</h3>
       <div class="links-grid">
-        <a class="link-pill" href="https://www.visittrentino.info" target="_blank" rel="noopener">🔗 Visit Trentino</a>
-        <a class="link-pill" href="https://www.visitvalsugana.it" target="_blank" rel="noopener">🔗 Visita Valsugana</a>
-        <a class="link-pill" href="https://www.visitesino.it" target="_blank" rel="noopener">🔗 Visita Tesino</a>
+        <a class="link-pill" href="https://www.visittrentino.info" target="_blank" rel="noopener">🔗 Visita il Trentino</a>
+        <a class="link-pill" href="https://www.visitvalsugana.it" target="_blank" rel="noopener">🔗 Visita la Valsugana</a>
+        <a class="link-pill" href="https://www.visitesino.it" target="_blank" rel="noopener">🔗 Visita il Tesino</a>
         <a class="link-pill" href="https://www.golfclubtesino.it" target="_blank" rel="noopener">🔗 Golf Club Tesino</a>
       </div>
     </div>
